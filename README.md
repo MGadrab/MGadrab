@@ -6,21 +6,40 @@
 
 ## Selected projects
 
-![Insider Alpha covers 145,081 Form 4 purchase rows. DiFrauD evaluated 1,528 test emails. Fashion-MNIST evaluated 10,000 test images.](assets/projects.png)
+![Insider Alpha · 145,081 Form 4 purchase rows. InvoiceGuard · 2,430 pricing test cases. DiFrauD · 1,528 test emails. Fashion-MNIST · 10,000 test images.](assets/projects.png)
 
 ### Insider Alpha &nbsp; · &nbsp; Financial data analysis
 
-I processed **80,120 SEC filings** in Python to study whether stocks beat SPY in the 30 trading sessions after insiders disclosed purchases. I verified the pipeline on 19 events across five securities, too few to establish a trading signal.
+`Python` `pandas` `scikit-learn` `CatBoost`
 
-### DiFrauD &nbsp; · &nbsp; Phishing detection
+I’m studying whether stocks outperform SPY in the 30 trading sessions after insiders disclose a purchase. I extracted **145,081 purchase records from 80,120 SEC filings**. For a pilot, I matched five securities to historical prices and compared logistic regression with CatBoost. The 19 events let me check the pipeline, but the sample is too small to establish a trading signal.
 
-I compared logistic regression and a neural network in R using about **10% of the training labels**. In the original experiment, the network caught **32 more phishing emails** and raised **42 more false alarms**. That trade-off matters when a team has limited time to review alerts.
+**What I’m learning** &nbsp; Using the trade date would let the model act before investors saw the filing. I built the trading calendar into the analysis so each return window starts at the close of the first session after disclosure. That also handles filings made on market holidays.
+
+### InvoiceGuard &nbsp; · &nbsp; API development and payment reconciliation
+
+`Python` `FastAPI` `JavaScript` `Stripe API` `Gmail API` `OAuth 2.0` `Docker`
+
+I’m building an invoicing app for creating invoices, reviewing fields extracted from PDFs and tracking balances. I built FastAPI endpoints for PDF processing and connected the hosted app to the Gmail API so users can send invoices through their own accounts with OAuth 2.0. I also integrated Stripe Checkout and tested payment updates in Stripe’s sandbox.
+
+**What I’m learning** &nbsp; A payment service can send the same notification twice. I verify signed webhooks and test that repeated deliveries credit the invoice only once. I also checked the Python and JavaScript pricing calculations against an independent reference across **2,430 test cases**.
+
+### DiFrauD &nbsp; · &nbsp; Email phishing detection
+
+`R` `text2vec` `glmnet` `nnet` `caret`
+
+I kept about **10% of the training labels** to test whether classifiers could improve by learning from their own high-confidence predictions. I converted emails into word counts and compared logistic regression with a neural network on **1,528 test emails**. Self-training reduced accuracy for both models in the original experiment.
+
+**What I learned** &nbsp; The supervised neural network caught **32 more phishing emails** than logistic regression and flagged **42 more legitimate emails**. I learned to weigh missed threats against review time. I also found 14 test messages in the training data, so I’d group duplicates before splitting the data in a follow-up study.
 
 ### Fashion-MNIST &nbsp; · &nbsp; Image classification
 
-My convolutional neural network reached **91.29% test accuracy**. Shirts were the hardest category to identify. Only **69.9%** of the images the model labeled as shirts were actually shirts.
+`Python` `TensorFlow` `Keras` `NumPy` `scikit-learn`
+
+I trained a convolutional neural network to recognize ten clothing categories. I used a separate validation set during training, then evaluated the model on **10,000 test images**. It reached **91.29% accuracy**.
+
+**What I learned** &nbsp; I used a confusion matrix and per-class scores to see where the model struggled. It recognized **81.9% of actual shirts**, but only **69.9% of its shirt predictions** were correct. That distinction between recall and precision showed me which mistakes to investigate first.
 
 ---
 
-**Tools** &nbsp; Python, SQL, R, pandas, NumPy, Matplotlib, scikit-learn, TensorFlow<br>
 **Practice** &nbsp; [Deep-ML exercises](https://github.com/MGadrab/deep-ml)
