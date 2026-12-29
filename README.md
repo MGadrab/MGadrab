@@ -6,7 +6,7 @@
 
 ## Selected projects
 
-![Insider Alpha · 145,081 Form 4 purchase rows. InvoiceGuard · 2,430 pricing test cases. DiFrauD · 1,528 test emails. Fashion-MNIST · 10,000 test images.](assets/projects.png)
+![Insider Alpha · 145,081 Form 4 purchase rows. InvoiceGuard · 2,430 pricing test cases. DiFrauD · 1,528 test emails. Fashion-MNIST · 10,000 test images.](https://raw.githubusercontent.com/MGadrab/MGadrab/80cc6f026493e3842a69a8d663089def36eeb10f/assets/projects.png)
 
 ### Insider Alpha &nbsp; · &nbsp; Financial data analysis
 
